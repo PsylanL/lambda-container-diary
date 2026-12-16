@@ -14,6 +14,21 @@ A small Lambda that tells you what's happening behind the curtain on every call:
 
 Query params: `?name=Dylan` signs the guestbook, and `?nap=300` sleeps 300 ms (max 10 s) so you can watch the remaining time drop.
 
+Browsers also request `/favicon.ico` after every page load. The function answers that request with an empty 204 response and doesn't count it as a visit.
+
+To see what a real session looks like before you deploy anything, read [A real run, step by step](REAL-RUN.md). It follows 43 requests through 11 execution environments, with times and numbers taken from CloudWatch Logs.
+
+## Quick path with the scripts
+
+If the function already exists in your project, two scripts handle building and uploading:
+
+```powershell
+.\build.ps1    # runs the tests and builds function.zip inside Docker. Needs only Docker Desktop.
+.\deploy.ps1 -FunctionName my-function -Region us-east-2 -AwsProfile default
+```
+
+`deploy.ps1` uploads the zip, waits for Lambda to finish updating, and makes one test call. The sections below do the same steps by hand and also create the function.
+
 ---
 
 ## 1. Build (PowerShell on Windows)

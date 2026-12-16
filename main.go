@@ -88,6 +88,13 @@ type requestInfo struct {
 
 // ─── HANDLER ───────────────────────────────────────────────────────────────────
 func handler(ctx context.Context, req events.LambdaFunctionURLRequest) (events.LambdaFunctionURLResponse, error) {
+	// A browser asks for /favicon.ico after every page load. Answer with an empty
+	// response before counting, so one page load counts as one visit.
+	// Lambda still runs and bills this request.
+	if req.RawPath == "/favicon.ico" {
+		return events.LambdaFunctionURLResponse{StatusCode: 204}, nil
+	}
+
 	n := invocations.Add(1)
 	isCold := n == 1
 

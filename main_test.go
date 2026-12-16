@@ -45,3 +45,15 @@ func TestColdThenWarm(t *testing.T) {
 		t.Fatalf("guestbook should have 2 entries, got %v", second.Guestbook)
 	}
 }
+
+// A browser's favicon request must not count as a visit or sign the guestbook.
+func TestFaviconIsNotCounted(t *testing.T) {
+	before := invocations.Load()
+	res, err := handler(context.Background(), events.LambdaFunctionURLRequest{RawPath: "/favicon.ico"})
+	if err != nil || res.StatusCode != 204 || res.Body != "" {
+		t.Fatalf("want empty 204, got status %d body %q err %v", res.StatusCode, res.Body, err)
+	}
+	if after := invocations.Load(); after != before {
+		t.Fatalf("favicon changed the counter from %d to %d", before, after)
+	}
+}
