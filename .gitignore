@@ -1,0 +1,7 @@
+# Build outputs. build.ps1 recreates them from the source.
+bootstrap
+function.zip
+
+# Response file that deploy.ps1 writes after the test call.
+out.json
+event.json
