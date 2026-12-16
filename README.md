@@ -1,6 +1,10 @@
-# Container Diary 🐾 (an AWS Lambda demo in Go)
+# Container Diary: an AWS Lambda cold start and scaling demo in Go
 
-A small Lambda that tells you what's happening behind the curtain on every call:
+Container Diary is a beginner example for learning how AWS Lambda runs your code. It is one Go function, about 200 lines, called through a Lambda Function URL. Every response reports whether the request was a cold start or a warm start, which execution environment served it, and how many requests that environment has handled. Send 20 requests at once and you can watch Lambda scale out and hit its concurrency limit.
+
+It covers these topics: the execution environment lifecycle, the init phase, cold start and warm start, reuse of global variables and `/tmp`, concurrency and HTTP 429 throttling, the invocation context and timeout, and structured logs in CloudWatch Logs Insights. [REAL-RUN.md](REAL-RUN.md) explains a real session with real numbers, so you can learn from it without an AWS account.
+
+Every call reports these values:
 
 | What you see | Lambda concept it shows |
 |---|---|
