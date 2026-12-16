@@ -7,7 +7,7 @@
 //   - a guestbook stored in /tmp (survives warm starts, vanishes with the container)
 //   - live values from the invocation context (request ID, ms left before timeout, memory, region)
 //
-// Call it through a Function URL:  https://<id>.lambda-url.<region>.on.aws/?name=Dylan&nap=300
+// Call it through a Function URL:  https://<id>.lambda-url.<region>.on.aws/?name=<any name>&nap=300
 package main
 
 import (

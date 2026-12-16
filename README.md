@@ -16,7 +16,14 @@ Every call reports these values:
 | Many names under a burst | Scaling out: one environment handles one request at a time |
 | JSON log line per visit | CloudWatch Logs + Logs Insights |
 
-Query params: `?name=Dylan` signs the guestbook, and `?nap=300` sleeps 300 ms (max 10 s) so you can watch the remaining time drop.
+The function reads two optional query parameters:
+
+| Parameter | Example | What it does |
+|---|---|---|
+| `name` | `?name=Sam` | Puts the name you choose in the greeting and signs the guestbook with it. Use your own name, a nickname, or anything up to 40 characters. Without it, you are "mysterious stranger". |
+| `nap` | `?nap=300` | Sleeps 300 ms before answering, up to 10 seconds, so you can watch `ms_left_before_timeout` drop. |
+
+Combine them with `&`, for example `?name=Sam&nap=300`.
 
 Browsers also request `/favicon.ico` after every page load. The function answers that request with an empty 204 response and doesn't count it as a visit.
 
@@ -31,7 +38,7 @@ If the function already exists in your project, two scripts handle building and 
 .\deploy.ps1 -FunctionName container-diary -Region us-east-2 -AwsProfile default
 ```
 
-`deploy.ps1` uploads the zip, waits for Lambda to finish updating, and makes one test call. The sections below do the same steps by hand and also create the function.
+`deploy.ps1` uploads the zip, waits for Lambda to finish updating, and makes one test call. The test call uses the name "World". Add `-Name` with any name to change it, for example `-Name Sam`. The sections below do the same steps by hand and also create the function.
 
 ---
 
@@ -80,9 +87,11 @@ $url = aws lambda get-function-url-config --function-name $fn --query FunctionUr
 ## 3. Play with it
 
 ```powershell
+$me = "Sam"   # change this to any name you like
+
 # 1) Cold, then warm: same critter, and the counter goes up
-irm "$url`?name=Dylan"
-irm "$url`?name=Dylan&nap=400"
+irm "$url`?name=$me"
+irm "$url`?name=$me&nap=400"
 
 # 2) Scale-out: 20 parallel calls should spawn several new critters (PowerShell 7+)
 1..20 | ForEach-Object -Parallel { (irm "$using:url`?name=bot$_").container.name } -ThrottleLimit 20 |
