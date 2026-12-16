@@ -1,11 +1,12 @@
 # Uploads function.zip to the Lambda function, waits for the update, and runs one test call.
-# The AWS CLI uses the credentials that `aws login --profile agent-toolkit` saved. Run build.ps1 first.
+# The AWS CLI uses the credentials saved by `aws login --profile <name>`. Run build.ps1 first.
+# Example: .\deploy.ps1 -FunctionName container-diary -Region us-east-2 -AwsProfile default
 
 param(
-    [string]$FunctionName = "myFirstFunct",
+    [string]$FunctionName = "container-diary",
     [string]$Region = "us-east-2",
-    [string]$AwsProfile = "agent-toolkit",
-    [string]$Name = "Dylan"
+    [string]$AwsProfile = "default",
+    [string]$Name = "World"
 )
 
 $ErrorActionPreference = "Stop"

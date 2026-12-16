@@ -24,7 +24,7 @@ If the function already exists in your project, two scripts handle building and 
 
 ```powershell
 .\build.ps1    # runs the tests and builds function.zip inside Docker. Needs only Docker Desktop.
-.\deploy.ps1 -FunctionName my-function -Region us-east-2 -AwsProfile default
+.\deploy.ps1 -FunctionName container-diary -Region us-east-2 -AwsProfile default
 ```
 
 `deploy.ps1` uploads the zip, waits for Lambda to finish updating, and makes one test call. The sections below do the same steps by hand and also create the function.
